@@ -1,17 +1,15 @@
 import '@/styles.scss';
 import { LocationProvider, hydrate, prerender as ssr } from 'preact-iso';
 
-import { Office } from './pages';
+import { MainLayout } from './layouts/MainLayout';
+import { FAQ } from './pages';
 
-// export const routes = {
-//   ['/']: Office,
-// };
+export const routes = {
+  ['/faq']: FAQ,
+};
 
 const Root = () => {
-  // const { path } = useLocation();
-  // if (path.startsWith('/office')) return <Office />;
-  // return <MainLayout />;
-  return <Office />;
+  return <MainLayout />;
 };
 
 export const App = () => {

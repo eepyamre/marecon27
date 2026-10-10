@@ -1,2 +1,2 @@
-export * from './Office';
+export * from './FAQ';
 export * from './_404';

@@ -1,30 +1,221 @@
-// .pages {
-//   border-top-right-radius: 32px;
-//   min-height: calc(100vh - 80px);
-//   height: fit-content;
+@import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 
-//   bottom: 0;
-//   left: 0.6em;
-//   transform-style: preserve-3d;
-//   perspective: 2000px;
-//   overflow: hidden;
-// }
+$bg: #28231d;
+$bg-light: #37312a;
+$ink: #b8a98f;
+$ink-dim: #96866e;
+$wood: #8a7558;
+$amber: #c89658;
+$amber-text: #eeb96f;
+$blue: #a5b7d8;
 
-// .logo {
-//   width: 240px;
-//   transform: rotate(-8deg);
-//   position: fixed;
-//   left: 16px;
-//   top: 16px;
-//   z-index: 0;
-// }
+.stage {
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(ellipse at 50% 30%, $bg-light 0%, $bg 72%);
+  overflow: hidden;
+  font-family: 'VT323', 'Courier New', monospace;
+  color: $ink;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
 
-// @media (max-width: 900px) {
-//   .pages {
-//     min-height: 100svh;
-//   }
+.topbar {
+  position: absolute;
+  top: 18px;
+  left: 26px;
+  right: 26px;
+  z-index: 4;
+  font-size: 20px;
+  letter-spacing: 2px;
+  color: $ink;
+  pointer-events: none;
+}
 
-//   .logo {
-//     display: none;
-//   }
-// }
+.timerWrapper {
+  z-index: 1;
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translate(-50%);
+  font-size: 72px;
+  text-align: center;
+}
+
+/* --- links / hint ----------------------------------------------------------- */
+.actions {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 56px;
+  z-index: 5;
+  display: flex;
+  justify-content: center;
+  gap: 26px;
+  flex-wrap: wrap;
+}
+
+.keybtn {
+  display: flex;
+  flex-direction: column;
+  min-width: 240px;
+  padding: 10px 26px 12px;
+  text-align: center;
+  text-decoration: none;
+  color: #e3d7c1;
+  background: linear-gradient(180deg, #4a4136 0%, #39322a 100%);
+  border: 1px solid $wood;
+  box-shadow:
+    0 5px 0 rgba(0, 0, 0, 0.45),
+    inset 0 0 16px rgba(255, 235, 200, 0.08);
+  transition:
+    transform 0.06s ease,
+    box-shadow 0.06s ease;
+}
+
+.keyTitle {
+  font-size: 24px;
+  letter-spacing: 4px;
+}
+
+.keySub {
+  font-size: 16px;
+  letter-spacing: 1.5px;
+  color: #b09c7e;
+}
+
+.keybtn:hover {
+  transform: translateY(3px);
+  border-color: #b39368;
+  box-shadow:
+    0 2px 0 rgba(0, 0, 0, 0.45),
+    inset 0 0 22px rgba(255, 235, 200, 0.14);
+}
+
+.keybtn.primary {
+  border-color: $amber;
+  color: $amber-text;
+}
+
+.keybtn.primary .keySub {
+  color: #c79a62;
+}
+
+.keybtn.primary:hover {
+  border-color: #e0aa62;
+}
+
+.images {
+  position: absolute;
+  inset: 0;
+
+  &.clickable {
+    cursor: pointer;
+  }
+}
+
+.scene {
+  position: absolute;
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  width: max(100vw, calc(100vh * 5700 / 3700));
+  aspect-ratio: 5700 / 3700;
+}
+
+.layer {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.outline {
+  opacity: 0;
+  transition:
+    transform 0.25s ease-in-out,
+    opacity 0.25s ease-in-out;
+}
+
+.outlineVisible {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.pages {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateY(100%) translateX(-50%);
+  z-index: 10;
+  width: min(calc(100% - 64px), 855px);
+  min-height: calc(100% - 128px);
+  opacity: 0;
+
+  &.ready {
+    transition: all ease-in-out 0.25s;
+  }
+
+  &.active {
+    transform: translateY(0) translateX(-50%);
+    opacity: 1;
+  }
+}
+
+.behindPage,
+.page {
+  position: absolute;
+  background: url('@/assets/page.png');
+  background-repeat: repeat-y;
+  background-position: top;
+  background-size: 100% auto;
+  width: 100%;
+  height: 100%;
+  padding: 24px 40px 24px 80px;
+  box-shadow: -1px 3px 5px #000;
+}
+
+.bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.behindPage {
+  @for $i from 1 through 3 {
+    &:nth-of-type(n + #{$i}) {
+      top: calc(#{$i}px * 3);
+      left: calc(#{$i}px * 3);
+      z-index: -#{$i};
+    }
+  }
+}
+
+@media (max-width: 760px) {
+  .topbar {
+    font-size: 15px;
+  }
+  .hint {
+    display: none;
+  }
+
+  .timerWrapper {
+    width: 100%;
+    padding: 0 16px;
+    left: 0;
+    top: 48px;
+    transform: none;
+    font-size: 48px;
+  }
+}
+
+@media (max-width: 500px) {
+  .scene svg {
+    transform: scale(1.6);
+  }
+}
