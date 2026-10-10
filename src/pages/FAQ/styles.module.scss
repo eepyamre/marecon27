@@ -1,8 +1,31 @@
+$line-height: 32px;
+
+.question {
+  margin-top: $line-height;
+  font-size: 2rem;
+  line-height: $line-height * 2;
+}
+
+.answer {
+  border-bottom: 0;
+  font-size: 1.2rem;
+  line-height: $line-height;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent #{$line-height - 1},
+    red #{$line-height - 1},
+    red $line-height
+  );
+
+  a {
+    text-decoration: underline;
+  }
+}
+
 .img {
-  position: absolute;
-  width: 300px;
-  aspect-ratio: 1;
-  right: -8px;
-  top: 150px;
-  transform: rotate(-3deg);
+  float: right;
+  width: 260px;
+  margin: 0 24px 16px 24px;
+  transform: rotate(3deg);
 }

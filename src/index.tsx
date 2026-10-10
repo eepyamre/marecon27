@@ -2,10 +2,11 @@ import '@/styles.scss';
 import { LocationProvider, hydrate, prerender as ssr } from 'preact-iso';
 
 import { MainLayout } from './layouts/MainLayout';
-import { FAQ } from './pages';
+import { FAQ, Schedule } from './pages';
 
 export const routes = {
   ['/faq']: FAQ,
+  ['/schedule']: Schedule,
 };
 
 const Root = () => {

@@ -1,5 +1,6 @@
 import { ARCHIVE_URL, VOLUNTEER_FORM_LINK } from '@/constants';
 import { routes } from '@/index';
+import { ScriptId, VisualNovel, scripts } from '@/vn';
 import cn from 'classnames';
 import { Route, Router, useLocation } from 'preact-iso';
 import { useEffect, useRef, useState } from 'preact/hooks';
@@ -16,15 +17,21 @@ import trashcan from '@/assets/office/trashcan.png';
 
 import css from './styles.module.scss';
 
-const outlines = [
-  { url: '/', img: desktopPicture },
-  { url: '/', img: filingCabinet },
-  { url: '/', img: pcTower },
-  { url: '/', img: pc },
-  { url: '/', img: pinboard },
-  { url: '/', img: trashcan },
-  { url: '/schedule', img: calendar },
-  { url: '/faq', img: paperwork },
+interface Outline {
+  img: string;
+  url?: string;
+  vn?: ScriptId;
+}
+
+const outlines: Outline[] = [
+  { img: desktopPicture, vn: 'intro' },
+  { img: filingCabinet, url: '/' },
+  { img: pcTower, url: '/' },
+  { img: pc, url: '/' },
+  { img: pinboard, url: '/' },
+  { img: trashcan, url: '/' },
+  { img: calendar, url: '/schedule' },
+  { img: paperwork, url: '/faq' },
 ];
 
 const ALPHA_THRESHOLD = 16;
@@ -105,6 +112,7 @@ export const MainLayout = () => {
   const [onPage, setOnPage] = useState(location.pathname !== '/');
   const [ready, setReady] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState(-1);
+  const [activeVn, setActiveVn] = useState<ScriptId | null>(null);
 
   const { route } = useLocation();
 
@@ -177,9 +185,12 @@ export const MainLayout = () => {
         onMouseMove={(e) => setHoveredIdx(hitTest(e))}
         onMouseLeave={() => setHoveredIdx(-1)}
         onClick={(e) => {
-          const i = hitTest(e);
-          if (i >= 0) {
-            route(outlines[i].url);
+          const outline = outlines[hitTest(e)];
+          if (outline?.vn) {
+            setHoveredIdx(-1);
+            setActiveVn(outline.vn);
+          } else if (outline?.url) {
+            route(outline.url);
           }
         }}
       >
@@ -222,20 +233,29 @@ export const MainLayout = () => {
       </nav>
       {onPage && <a href={'/'} class={css.bg} />}
       <div class={cn(css.pages, { [css.active]: onPage, [css.ready]: ready })}>
-        <div class={css.behindPage} />
-        <div class={css.behindPage} />
-        <main class={css.page}>
-          <Router
-            onRouteChange={(url) => {
-              setOnPage(url !== '/');
-            }}
-          >
-            {Object.entries(routes).map(([key, value]) => (
-              <Route key={key} path={key} component={value} />
-            ))}
-          </Router>
-        </main>
+        <div class={css.sheet}>
+          <div class={css.behindPage} />
+          <div class={css.behindPage} />
+          <main class={css.page}>
+            <Router
+              onRouteChange={(url) => {
+                setOnPage(url !== '/');
+              }}
+            >
+              {Object.entries(routes).map(([key, value]) => (
+                <Route key={key} path={key} component={value} />
+              ))}
+            </Router>
+          </main>
+        </div>
       </div>
+
+      {activeVn && (
+        <VisualNovel
+          script={scripts[activeVn]}
+          onExit={() => setActiveVn(null)}
+        />
+      )}
     </div>
   );
 };
