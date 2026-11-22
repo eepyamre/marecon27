@@ -184,6 +184,16 @@ export const MobileSheet = ({ outlines, onOpen, hidden }: Props) => {
 
           <div class={css.body} id="mobile-sheet-menu" inert={!expanded}>
             <nav class={css.menu}>
+              {VOLUNTEER_FORM_LINK && (
+                <a
+                  class={css.item}
+                  href={VOLUNTEER_FORM_LINK}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  <span class={css.keyTitle}>Volunteer</span>
+                </a>
+              )}
               {outlines.map((outline, i) => {
                 if (!outline.label) {
                   return null;
@@ -213,17 +223,6 @@ export const MobileSheet = ({ outlines, onOpen, hidden }: Props) => {
                 );
               })}
             </nav>
-
-            {VOLUNTEER_FORM_LINK && (
-              <a
-                class={css.item}
-                href={VOLUNTEER_FORM_LINK}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <span class={css.keyTitle}>Volunteer</span>
-              </a>
-            )}
           </div>
         </div>
       </section>

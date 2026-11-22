@@ -67,9 +67,9 @@ export const News = () => (
       {hasThread && (
         <Note color="yellow" tilt={-2}>
           <h3>The thread</h3>
-          Everything is planned in the marecon thread.{' '}
+          Everything is planned in the{' '}
           <a href={THREAD_LINK} target="_blank" rel="noreferrer">
-            Come say hi
+            marecon thread
           </a>
           .
         </Note>

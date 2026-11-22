@@ -300,7 +300,7 @@ export const MainLayout = () => {
         )}
       </nav>
       <MobileSheet
-        outlines={outlines.filter((n) => !n.vn)}
+        outlines={outlines.filter((n) => !n.vn && n.label !== 'Cytube')}
         onOpen={open}
         hidden={onPage || activeVn !== null}
       />

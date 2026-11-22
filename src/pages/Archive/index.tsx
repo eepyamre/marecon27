@@ -39,8 +39,6 @@ const years = [
 export const Archive = () => (
   <div>
     <h1>Archive</h1>
-    <p class={css.intro}>A look back at where we’ve been.</p>
-
     <div class={css.list}>
       {years.map((item, i) => (
         <section key={item.year} class={css.item}>
