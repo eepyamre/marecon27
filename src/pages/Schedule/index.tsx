@@ -1,5 +1,5 @@
 import cn from 'classnames';
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 
 import css from './styles.module.scss';
 import { CHANNELS, ScheduleEvent, useSchedule } from './useSchedule';
@@ -20,6 +20,20 @@ export const Schedule = () => {
   const [selected, setSelected] = useState<ScheduleEvent | null>(null);
 
   const day = days?.[dayIdx];
+
+  useEffect(() => {
+    if (!selected) {
+      return;
+    }
+    const close = (e: MouseEvent) => {
+      const target = e.target as Element | null;
+      if (!target?.closest?.(`.${css.event}, .${css.details}`)) {
+        setSelected(null);
+      }
+    };
+    document.addEventListener('click', close);
+    return () => document.removeEventListener('click', close);
+  }, [selected]);
 
   return (
     <div>

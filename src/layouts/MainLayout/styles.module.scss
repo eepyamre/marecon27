@@ -1,3 +1,5 @@
+@use '../../styles/keycap';
+@use '../../styles/paper';
 @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
 
 $bg: #28231d;
@@ -44,7 +46,6 @@ $blue: #a5b7d8;
   text-align: center;
 }
 
-/* --- links / hint ----------------------------------------------------------- */
 .actions {
   position: absolute;
   left: 0;
@@ -58,53 +59,7 @@ $blue: #a5b7d8;
 }
 
 .keybtn {
-  display: flex;
-  flex-direction: column;
-  min-width: 240px;
-  padding: 10px 26px 12px;
-  text-align: center;
-  text-decoration: none;
-  color: #e3d7c1;
-  background: linear-gradient(180deg, #4a4136 0%, #39322a 100%);
-  border: 1px solid $wood;
-  box-shadow:
-    0 5px 0 rgba(0, 0, 0, 0.45),
-    inset 0 0 16px rgba(255, 235, 200, 0.08);
-  transition:
-    transform 0.06s ease,
-    box-shadow 0.06s ease;
-}
-
-.keyTitle {
-  font-size: 24px;
-  letter-spacing: 4px;
-}
-
-.keySub {
-  font-size: 16px;
-  letter-spacing: 1.5px;
-  color: #b09c7e;
-}
-
-.keybtn:hover {
-  transform: translateY(3px);
-  border-color: #b39368;
-  box-shadow:
-    0 2px 0 rgba(0, 0, 0, 0.45),
-    inset 0 0 22px rgba(255, 235, 200, 0.14);
-}
-
-.keybtn.primary {
-  border-color: $amber;
-  color: $amber-text;
-}
-
-.keybtn.primary .keySub {
-  color: #c79a62;
-}
-
-.keybtn.primary:hover {
-  border-color: #e0aa62;
+  @include keycap.keycap;
 }
 
 .images {
@@ -133,7 +88,7 @@ $blue: #a5b7d8;
   height: 100%;
   pointer-events: none;
 }
-.baseMobile {
+.backdrop {
   display: none;
 }
 
@@ -163,23 +118,27 @@ $blue: #a5b7d8;
   scrollbar-width: none;
   pointer-events: none;
   opacity: 0;
+  visibility: hidden;
 
   &.ready {
-    transition: all ease-in-out 0.25s;
+    transition:
+      transform ease-in-out 0.25s,
+      opacity ease-in-out 0.25s,
+      visibility 0.25s;
   }
 
   &.active {
     transform: translateY(0) translateX(-50%);
     opacity: 1;
+    visibility: visible;
   }
 
-  &.board {
+  &.boardLayout {
     width: 80%;
     top: 50%;
     height: fit-content;
     max-width: 1400px;
-    border: none;
-    padding-bottom: 0;
+    padding: 40px 36px 0;
     &.active {
       transform: translateY(-50%) translateX(-50%);
     }
@@ -194,18 +153,10 @@ $blue: #a5b7d8;
   pointer-events: auto;
 }
 
-.behindPage,
 .page {
-  background: url('@/assets/page.png');
-  background-repeat: repeat-y;
-  background-position: top;
-  background-size: 100% auto;
+  @include paper.sheet;
   width: 100%;
   padding: 24px 40px 24px 80px;
-  box-shadow: -1px 3px 5px #000;
-}
-
-.page {
   position: relative;
   flex: 1;
   color: var(--text);
@@ -215,7 +166,6 @@ $blue: #a5b7d8;
   display: none;
 }
 
-// Cork board with a wooden frame, instead of a paper sheet.
 .board {
   padding: 40px 36px;
   color: var(--text);
@@ -237,28 +187,28 @@ $blue: #a5b7d8;
     -1px 3px 5px #000;
 }
 
+.pullGrip {
+  display: none;
+}
+
 .bg {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity ease-in-out 0.25s;
+
+  &.bgActive {
+    opacity: 1;
+    pointer-events: auto;
+  }
 }
 
 .behindPage {
-  position: absolute;
-  top: 0;
-  left: 0;
-  // not to the very bottom, so the offset stack doesn't add scrollable space
-  height: calc(100% - 6px);
-
-  @for $i from 1 through 3 {
-    &:nth-of-type(n + #{$i}) {
-      top: calc(#{$i}px * 3);
-      left: calc(#{$i}px * 3);
-      z-index: -#{$i};
-    }
-  }
+  @include paper.sheets-behind;
 }
 
 .label {
@@ -276,8 +226,6 @@ $blue: #a5b7d8;
   pointer-events: none;
 }
 
-// Plain list of the scene's links for keyboard and screen reader users.
-// Hidden until something inside it has focus.
 .sectionNav {
   position: absolute;
   top: 64px;
@@ -314,31 +262,28 @@ $blue: #a5b7d8;
 @media (max-width: 760px) {
   .topbar {
     font-size: 15px;
+    color: #4a4136;
   }
   .hint {
     display: none;
   }
 
-  .timerWrapper {
-    width: 100%;
-    padding: 0 16px;
-    left: 0;
-    top: 48px;
-    transform: none;
-    font-size: 48px;
-  }
-
-  .base {
+  .images,
+  .timerWrapper,
+  .actions {
     display: none;
   }
 
-  .baseMobile {
+  .backdrop {
     display: block;
-  }
-
-  .scene {
-    right: 50%;
-    transform: translateY(-50%) translateX(50%);
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+    object-fit: cover;
+    object-position: 50% 75%;
+    pointer-events: none;
   }
 
   .pages {
@@ -347,20 +292,45 @@ $blue: #a5b7d8;
     width: 100%;
     transform: translateY(100%);
     padding-inline: 0;
+    overscroll-behavior: contain;
 
     &.active {
       transform: translateY(0);
-      background: hsla(0, 0%, 0%, 0.25);
     }
 
-    &.board {
+    &.boardLayout {
       width: 100%;
       max-height: 100%;
+      padding-inline: 0;
       overflow: auto;
       &.active {
         transform: translateY(-50%);
       }
     }
+  }
+
+  .bg {
+    z-index: 9;
+    background: hsla(0, 0%, 0%, 0.25);
+  }
+
+  .pullGrip {
+    display: block;
+    position: absolute;
+    top: 10px;
+    left: 50%;
+    z-index: 1;
+    width: 44px;
+    height: 5px;
+    margin-left: -22px;
+    border-radius: 3px;
+    background: rgba(0, 0, 0, 0.18);
+    pointer-events: none;
+  }
+
+  .boardSheet .pullGrip {
+    top: 4px;
+    background: rgba(255, 235, 200, 0.45);
   }
 
   .page {

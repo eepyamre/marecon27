@@ -2,46 +2,18 @@ import { ARCHIVE_URL, VOLUNTEER_FORM_LINK } from '@/constants';
 import { routes } from '@/index';
 import { ScriptId, VisualNovel, scripts } from '@/vn';
 import cn from 'classnames';
-import { log } from 'console';
-import { Route, Router, useLocation } from 'preact-iso';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useLocation } from 'preact-iso';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 
 import { Timer } from '@/components';
 
-import calendar from '@/assets/office/calendar.png';
-import desktopPicture from '@/assets/office/desktop-picture.png';
-import filingCabinet from '@/assets/office/filing-cabinet.png';
-import fullCrop from '@/assets/office/full-crop.png';
+import fullCrop1 from '@/assets/office/full-crop1.png';
 import full from '@/assets/office/full.png';
-import paperwork from '@/assets/office/paperwork.png';
-import pcTower from '@/assets/office/pc-tower.png';
-import pc from '@/assets/office/pc.png';
-import pinboard from '@/assets/office/pinboard.png';
-import trashcan from '@/assets/office/trashcan.png';
 
+import { MobileSheet } from './MobileSheet';
+import { Outline, outlines } from './outlines';
 import css from './styles.module.scss';
-
-// An object in the scene. Give it a `label` and one destination: a page
-// (`url`), an external link (`href`) or a visual novel (`vn`). Without a
-// destination it only highlights.
-interface Outline {
-  img: string;
-  label?: string;
-  url?: string;
-  href?: string;
-  vn?: ScriptId;
-}
-
-const outlines: Outline[] = [
-  { img: desktopPicture, label: 'Say hi', vn: 'intro' },
-  { img: filingCabinet, label: 'Archive', url: '/archive' },
-  // { img: pcTower },
-  // { img: pc },
-  { img: pinboard, label: 'News', url: '/news' },
-  // { img: trashcan },
-  { img: calendar, label: 'Schedule', url: '/schedule' },
-  { img: paperwork, label: 'FAQ', url: '/faq' },
-];
+import { useSwipeDismiss } from './useSwipeDismiss';
 
 const ALPHA_THRESHOLD = 16;
 // Hit-testing doesn't need full resolution, so use a downscaled alpha map.
@@ -108,17 +80,41 @@ const extractAlphaMap = (src: string): Promise<AlphaMap | null> =>
 
 export const MainLayout = () => {
   const baseImgRef = useRef<HTMLImageElement>(null);
+  const pagesRef = useRef<HTMLDivElement>(null);
+  const pageSheetRef = useRef<HTMLDivElement>(null);
 
   const [alphaMaps, setAlphaMaps] = useState<(AlphaMap | null)[]>([]);
-  const [onPage, setOnPage] = useState(location.pathname !== '/');
   const [ready, setReady] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState(-1);
   const [activeVn, setActiveVn] = useState<ScriptId | null>(null);
-  const [board, setBoard] = useState(
-    routes[location.pathname]?.layout === 'board',
-  );
 
-  const { route } = useLocation();
+  const { path, route } = useLocation();
+  const onPage = path !== '/';
+
+  const lastPage = useRef(routes[path] ? path : null);
+  if (routes[path]) {
+    lastPage.current = path;
+  }
+  const visit = useRef({ path, n: 0 });
+  if (visit.current.path !== path) {
+    visit.current = { path, n: visit.current.n + (routes[path] ? 1 : 0) };
+  }
+  const page = lastPage.current ? routes[lastPage.current] : null;
+  const Page = page?.component;
+  const board = page?.layout === 'board';
+
+  useLayoutEffect(() => {
+    if (routes[path]) {
+      for (const el of [
+        pagesRef.current,
+        pageSheetRef.current?.querySelector('main'),
+      ]) {
+        el?.scrollTo({ top: 0, behavior: 'instant' });
+      }
+    }
+  }, [path]);
+
+  useSwipeDismiss(pagesRef, pageSheetRef, () => route('/'), onPage);
 
   const open = (outline: Outline) => {
     setHoveredIdx(-1);
@@ -154,14 +150,12 @@ export const MainLayout = () => {
   const hovered = outlines[hoveredIdx];
   const hoveredMap = alphaMaps[hoveredIdx];
 
-  // Index of the topmost outline with a visible pixel under the cursor, or -1.
   const hitTest = (e: MouseEvent) => {
     const base = baseImgRef.current;
     if (!base) {
       return -1;
     }
 
-    // The scene is sized to the image's own box, so this is plain 0..1 UV.
     const rect = base.getBoundingClientRect();
     const u = (e.clientX - rect.left) / rect.width;
     const v = (e.clientY - rect.top) / rect.height;
@@ -202,6 +196,8 @@ export const MainLayout = () => {
         </div>
       </header>
 
+      <img src={fullCrop1} alt="" class={css.backdrop} draggable={false} />
+
       <div
         class={cn(css.images, { [css.clickable]: hoveredIdx >= 0 })}
         onMouseMove={(e) => setHoveredIdx(hitTest(e))}
@@ -219,12 +215,6 @@ export const MainLayout = () => {
             alt="base"
             class={cn(css.layer, css.base)}
             ref={baseImgRef}
-          />
-          <img
-            src={fullCrop}
-            alt="baseCrop"
-            class={cn(css.layer, css.base, css.baseMobile)}
-            // ref={baseImgRef}
           />
           {outlines.map((item, i) => {
             const map = alphaMaps[i];
@@ -309,31 +299,35 @@ export const MainLayout = () => {
           </a>
         )}
       </nav>
-      {onPage && <a href={'/'} class={css.bg} />}
+      <MobileSheet
+        outlines={outlines.filter((n) => !n.vn)}
+        onOpen={open}
+        hidden={onPage || activeVn !== null}
+      />
+
+      <a
+        href="/"
+        class={cn(css.bg, { [css.bgActive]: onPage })}
+        tabIndex={-1}
+        aria-hidden="true"
+      />
       <div
+        ref={pagesRef}
         class={cn(css.pages, {
           [css.active]: onPage,
           [css.ready]: ready,
-          [css.board]: board,
+          [css.boardLayout]: board,
         })}
       >
-        <div class={cn(css.sheet, { [css.boardSheet]: board })}>
+        <div
+          ref={pageSheetRef}
+          class={cn(css.sheet, { [css.boardSheet]: board })}
+        >
+          <span class={css.pullGrip} aria-hidden="true" />
           <div class={css.behindPage} />
           <div class={css.behindPage} />
           <main class={cn(css.page, { [css.board]: board })}>
-            <Router
-              onRouteChange={(url) => {
-                setOnPage(url !== '/');
-                // keep the old look while the page slides away on '/'
-                if (routes[url]) {
-                  setBoard(routes[url].layout === 'board');
-                }
-              }}
-            >
-              {Object.entries(routes).map(([key, { component }]) => (
-                <Route key={key} path={key} component={component} />
-              ))}
-            </Router>
+            {Page && <Page key={visit.current.n} />}
           </main>
         </div>
       </div>

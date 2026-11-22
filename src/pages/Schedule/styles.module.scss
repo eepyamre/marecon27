@@ -36,7 +36,6 @@ $primary: var(--text);
 
 .scroll {
   overflow-x: auto;
-  // the global `scrollbar-gutter: stable` would reserve a gap on the right
   scrollbar-gutter: auto;
   margin-bottom: 16px;
 }
@@ -118,11 +117,12 @@ $primary: var(--text);
   background: #fe74bd;
 }
 
-// Pinned to the bottom of the (scrolling) page so it's visible whichever event
-// was clicked.
 .details {
   position: sticky;
   bottom: 0;
+  max-height: 50vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 8px 0 24px;
   background: rgb(254, 255, 233);
   border-top: 2px solid var(--text);
