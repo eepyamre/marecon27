@@ -12,7 +12,6 @@ export type { ScriptId } from './scripts';
 const CHARS_PER_SECOND = 45;
 const SIDES: Side[] = ['left', 'right'];
 
-// Reveals `text` letter by letter. The reveal restarts whenever `key` changes.
 const useTypewriter = (key: string, text: string) => {
   const [state, setState] = useState({ key, count: 0 });
   const count = state.key === key ? state.count : 0;

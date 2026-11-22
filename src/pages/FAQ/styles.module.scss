@@ -1,22 +1,14 @@
-$line-height: 32px;
+@use '../../styles/paper';
 
 .question {
-  margin-top: $line-height;
+  margin-top: paper.$line-height;
   font-size: 2rem;
-  line-height: $line-height * 2;
+  line-height: paper.$line-height * 2;
 }
 
 .answer {
-  border-bottom: 0;
+  @include paper.ruled;
   font-size: 1.2rem;
-  line-height: $line-height;
-  background: repeating-linear-gradient(
-    to bottom,
-    transparent 0,
-    transparent #{$line-height - 1},
-    red #{$line-height - 1},
-    red $line-height
-  );
 
   a {
     text-decoration: underline;

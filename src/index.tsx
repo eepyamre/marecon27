@@ -1,12 +1,21 @@
 import '@/styles.scss';
+import type { ComponentType } from 'preact';
 import { LocationProvider, hydrate, prerender as ssr } from 'preact-iso';
 
 import { MainLayout } from './layouts/MainLayout';
-import { FAQ, Schedule } from './pages';
+import { Archive, FAQ, News, Schedule } from './pages';
 
-export const routes = {
-  ['/faq']: FAQ,
-  ['/schedule']: Schedule,
+export interface RouteConfig {
+  component: ComponentType;
+  // `board` swaps the paper sheet for a cork board.
+  layout?: 'sheet' | 'board';
+}
+
+export const routes: Record<string, RouteConfig> = {
+  ['/faq']: { component: FAQ },
+  ['/schedule']: { component: Schedule },
+  ['/archive']: { component: Archive },
+  ['/news']: { component: News, layout: 'board' },
 };
 
 const Root = () => {

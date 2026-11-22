@@ -1,0 +1,15 @@
+$line-height: 32px;
+
+// Text with a notebook rule under every line (the global `p` style only draws
+// one under the whole block).
+@mixin ruled {
+  border-bottom: 0;
+  line-height: $line-height;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent #{$line-height - 1},
+    red #{$line-height - 1},
+    red $line-height
+  );
+}

@@ -1,0 +1,35 @@
+.title {
+  width: fit-content;
+  margin: 0 auto 32px;
+  padding: 4px 32px 8px;
+  color: var(--titleColor);
+  background: #fdfdf6;
+  box-shadow:
+    1px 2px 3px rgba(0, 0, 0, 0.3),
+    4px 8px 12px rgba(0, 0, 0, 0.2);
+  transform: rotate(-1deg);
+}
+
+.notes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 36px 28px;
+  align-items: start;
+  padding-bottom: 24px;
+}
+
+.countdown {
+  grid-column: span 2;
+  text-align: center;
+}
+
+.big {
+  font-size: 3.4rem;
+  line-height: 1;
+}
+
+@media (max-width: 760px) {
+  .countdown {
+    grid-column: auto;
+  }
+}

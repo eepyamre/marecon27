@@ -2,12 +2,16 @@ import { ARCHIVE_URL, VOLUNTEER_FORM_LINK } from '@/constants';
 import { routes } from '@/index';
 import { ScriptId, VisualNovel, scripts } from '@/vn';
 import cn from 'classnames';
+import { log } from 'console';
 import { Route, Router, useLocation } from 'preact-iso';
 import { useEffect, useRef, useState } from 'preact/hooks';
+
+import { Timer } from '@/components';
 
 import calendar from '@/assets/office/calendar.png';
 import desktopPicture from '@/assets/office/desktop-picture.png';
 import filingCabinet from '@/assets/office/filing-cabinet.png';
+import fullCrop from '@/assets/office/full-crop.png';
 import full from '@/assets/office/full.png';
 import paperwork from '@/assets/office/paperwork.png';
 import pcTower from '@/assets/office/pc-tower.png';
@@ -17,21 +21,26 @@ import trashcan from '@/assets/office/trashcan.png';
 
 import css from './styles.module.scss';
 
+// An object in the scene. Give it a `label` and one destination: a page
+// (`url`), an external link (`href`) or a visual novel (`vn`). Without a
+// destination it only highlights.
 interface Outline {
   img: string;
+  label?: string;
   url?: string;
+  href?: string;
   vn?: ScriptId;
 }
 
 const outlines: Outline[] = [
-  { img: desktopPicture, vn: 'intro' },
-  { img: filingCabinet, url: '/' },
-  { img: pcTower, url: '/' },
-  { img: pc, url: '/' },
-  { img: pinboard, url: '/' },
-  { img: trashcan, url: '/' },
-  { img: calendar, url: '/schedule' },
-  { img: paperwork, url: '/faq' },
+  { img: desktopPicture, label: 'Say hi', vn: 'intro' },
+  { img: filingCabinet, label: 'Archive', url: '/archive' },
+  // { img: pcTower },
+  // { img: pc },
+  { img: pinboard, label: 'News', url: '/news' },
+  // { img: trashcan },
+  { img: calendar, label: 'Schedule', url: '/schedule' },
+  { img: paperwork, label: 'FAQ', url: '/faq' },
 ];
 
 const ALPHA_THRESHOLD = 16;
@@ -42,7 +51,9 @@ interface AlphaMap {
   data: Uint8Array;
   w: number;
   h: number;
-  origin: string;
+  // centre of the visible pixels, in % of the image
+  cx: number;
+  cy: number;
 }
 
 const extractAlphaMap = (src: string): Promise<AlphaMap | null> =>
@@ -88,22 +99,12 @@ const extractAlphaMap = (src: string): Promise<AlphaMap | null> =>
       const cx = ((minX + maxX + 1) / 2 / w) * 100;
       const cy = ((minY + maxY + 1) / 2 / h) * 100;
 
-      resolve({ data, w, h, origin: `${cx}% ${cy}%` });
+      resolve({ data, w, h, cx, cy });
     };
 
     img.onerror = () => resolve(null);
     img.src = src;
   });
-
-export const Timer = () => {
-  const target = 1803027600;
-
-  const now = Math.floor(Date.now() / 1000);
-  const secondsLeft = Math.max(target - now, 0);
-  const daysLeft = Math.floor(secondsLeft / 86400);
-
-  return <>{daysLeft} days</>;
-};
 
 export const MainLayout = () => {
   const baseImgRef = useRef<HTMLImageElement>(null);
@@ -113,8 +114,23 @@ export const MainLayout = () => {
   const [ready, setReady] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState(-1);
   const [activeVn, setActiveVn] = useState<ScriptId | null>(null);
+  const [board, setBoard] = useState(
+    routes[location.pathname]?.layout === 'board',
+  );
 
   const { route } = useLocation();
+
+  const open = (outline: Outline) => {
+    setHoveredIdx(-1);
+
+    if (outline.vn) {
+      setActiveVn(outline.vn);
+    } else if (outline.url) {
+      route(outline.url);
+    } else if (outline.href) {
+      window.open(outline.href, '_blank', 'noopener');
+    }
+  };
 
   useEffect(() => {
     const timeout = setTimeout(() => setReady(true), 250);
@@ -134,6 +150,9 @@ export const MainLayout = () => {
       cancelled = true;
     };
   }, []);
+
+  const hovered = outlines[hoveredIdx];
+  const hoveredMap = alphaMaps[hoveredIdx];
 
   // Index of the topmost outline with a visible pixel under the cursor, or -1.
   const hitTest = (e: MouseEvent) => {
@@ -165,15 +184,18 @@ export const MainLayout = () => {
     return -1;
   };
 
+  useEffect(() => {
+    const fn = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        route('/');
+      }
+    };
+    document.addEventListener('keydown', fn);
+    return () => document.removeEventListener('keydown', fn);
+  }, []);
+
   return (
-    <div
-      class={css.stage}
-      onKeyDown={(e) => {
-        if (e.key === 'Escape') {
-          route('/');
-        }
-      }}
-    >
+    <div class={css.stage}>
       <header class={css.topbar}>
         <div>
           MARECON<span class={css.tm}>™</span> 2027
@@ -186,29 +208,85 @@ export const MainLayout = () => {
         onMouseLeave={() => setHoveredIdx(-1)}
         onClick={(e) => {
           const outline = outlines[hitTest(e)];
-          if (outline?.vn) {
-            setHoveredIdx(-1);
-            setActiveVn(outline.vn);
-          } else if (outline?.url) {
-            route(outline.url);
+          if (outline) {
+            open(outline);
           }
         }}
       >
         <div class={css.scene}>
-          <img src={full} alt="base" class={css.layer} ref={baseImgRef} />
-          {outlines.map((item, i) => (
-            <img
-              key={i}
-              src={item.img}
-              alt=""
-              class={cn(css.layer, css.outline, {
-                [css.outlineVisible]: i === hoveredIdx,
-              })}
-              style={{ transformOrigin: alphaMaps[i]?.origin }}
-            />
-          ))}
+          <img
+            src={full}
+            alt="base"
+            class={cn(css.layer, css.base)}
+            ref={baseImgRef}
+          />
+          <img
+            src={fullCrop}
+            alt="baseCrop"
+            class={cn(css.layer, css.base, css.baseMobile)}
+            // ref={baseImgRef}
+          />
+          {outlines.map((item, i) => {
+            const map = alphaMaps[i];
+            return (
+              <img
+                key={i}
+                src={item.img}
+                alt=""
+                class={cn(css.layer, css.outline, {
+                  [css.outlineVisible]: i === hoveredIdx,
+                })}
+                style={{
+                  transformOrigin: map && `${map.cx}% ${map.cy}%`,
+                }}
+              />
+            );
+          })}
+
+          {hovered?.label && hoveredMap && (
+            <div
+              class={css.label}
+              style={{ left: `${hoveredMap.cx}%`, top: `${hoveredMap.cy}%` }}
+            >
+              {hovered.label}
+            </div>
+          )}
         </div>
       </div>
+
+      <nav class={css.sectionNav} aria-label="Sections">
+        {outlines.map((outline, i) => {
+          if (!outline.label) {
+            return null;
+          }
+
+          const props = {
+            class: css.sectionLink,
+            onFocus: () => setHoveredIdx(i),
+            onBlur: () => setHoveredIdx(-1),
+          };
+
+          return outline.url || outline.href ? (
+            <a
+              key={i}
+              href={outline.url ?? outline.href}
+              {...(outline.href && { target: '_blank', rel: 'noreferrer' })}
+              {...props}
+            >
+              {outline.label}
+            </a>
+          ) : (
+            <button
+              key={i}
+              type="button"
+              onClick={() => open(outline)}
+              {...props}
+            >
+              {outline.label}
+            </button>
+          );
+        })}
+      </nav>
 
       <div class={css.timerWrapper}>
         Con starts in <Timer />
@@ -232,18 +310,28 @@ export const MainLayout = () => {
         )}
       </nav>
       {onPage && <a href={'/'} class={css.bg} />}
-      <div class={cn(css.pages, { [css.active]: onPage, [css.ready]: ready })}>
-        <div class={css.sheet}>
+      <div
+        class={cn(css.pages, {
+          [css.active]: onPage,
+          [css.ready]: ready,
+          [css.board]: board,
+        })}
+      >
+        <div class={cn(css.sheet, { [css.boardSheet]: board })}>
           <div class={css.behindPage} />
           <div class={css.behindPage} />
-          <main class={css.page}>
+          <main class={cn(css.page, { [css.board]: board })}>
             <Router
               onRouteChange={(url) => {
                 setOnPage(url !== '/');
+                // keep the old look while the page slides away on '/'
+                if (routes[url]) {
+                  setBoard(routes[url].layout === 'board');
+                }
               }}
             >
-              {Object.entries(routes).map(([key, value]) => (
-                <Route key={key} path={key} component={value} />
+              {Object.entries(routes).map(([key, { component }]) => (
+                <Route key={key} path={key} component={component} />
               ))}
             </Router>
           </main>
