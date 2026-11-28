@@ -1,9 +1,15 @@
-import { ARCHIVE_URL, VOLUNTEER_FORM_LINK } from '@/constants';
+import { PANELS_FORM_LINK, VOLUNTEER_FORM_LINK } from '@/constants';
 import { routes } from '@/index';
 import { ScriptId, VisualNovel, scripts } from '@/vn';
 import cn from 'classnames';
 import { useLocation } from 'preact-iso';
-import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import {
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from 'preact/hooks';
 
 import { Timer } from '@/components';
 
@@ -11,7 +17,11 @@ import fullCrop1 from '@/assets/office/full-crop1.png';
 import full from '@/assets/office/full.png';
 
 import { MobileSheet } from './MobileSheet';
-import { Outline, outlines } from './outlines';
+import {
+  Outline,
+  outlines as _outlines,
+  outlinesMobile as _outlinesMobile,
+} from './outlines';
 import css from './styles.module.scss';
 import { useSwipeDismiss } from './useSwipeDismiss';
 
@@ -83,6 +93,8 @@ export const MainLayout = () => {
   const pagesRef = useRef<HTMLDivElement>(null);
   const pageSheetRef = useRef<HTMLDivElement>(null);
 
+  const [isMobile, setIsMobile] = useState(false);
+
   const [alphaMaps, setAlphaMaps] = useState<(AlphaMap | null)[]>([]);
   const [ready, setReady] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState(-1);
@@ -102,6 +114,17 @@ export const MainLayout = () => {
   const page = lastPage.current ? routes[lastPage.current] : null;
   const Page = page?.component;
   const board = page?.layout === 'board';
+
+  useEffect(() => {
+    const fn = () => {
+      setIsMobile(window.innerWidth <= 760);
+    };
+    fn();
+    addEventListener('resize', fn);
+    return () => {
+      removeEventListener('resize', fn);
+    };
+  }, []);
 
   useLayoutEffect(() => {
     if (routes[path]) {
@@ -133,6 +156,11 @@ export const MainLayout = () => {
     return () => clearTimeout(timeout);
   }, []);
 
+  const outlines = useMemo(() => {
+    if (isMobile) return _outlinesMobile;
+    return _outlines;
+  }, [isMobile]);
+
   useEffect(() => {
     let cancelled = false;
 
@@ -145,7 +173,7 @@ export const MainLayout = () => {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [outlines]);
 
   const hovered = outlines[hoveredIdx];
   const hoveredMap = alphaMaps[hoveredIdx];
@@ -196,7 +224,7 @@ export const MainLayout = () => {
         </div>
       </header>
 
-      <img src={fullCrop1} alt="" class={css.backdrop} draggable={false} />
+      {/* <img src={fullCrop1} alt="" class={css.backdrop} draggable={false} /> */}
 
       <div
         class={cn(css.images, { [css.clickable]: hoveredIdx >= 0 })}
@@ -211,7 +239,7 @@ export const MainLayout = () => {
       >
         <div class={css.scene}>
           <img
-            src={full}
+            src={isMobile ? fullCrop1 : full}
             alt="base"
             class={cn(css.layer, css.base)}
             ref={baseImgRef}
@@ -283,10 +311,16 @@ export const MainLayout = () => {
       </div>
 
       <nav class={css.actions}>
-        <a class={css.keybtn} href={ARCHIVE_URL}>
-          <span class={css.keyTitle}>ARCHIVE</span>
-          <span class={css.keySub}>Check it out ↗</span>
-        </a>
+        {PANELS_FORM_LINK && (
+          <a
+            class={cn(css.keybtn, css.primary)}
+            href={PANELS_FORM_LINK}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span class={css.keyTitle}>Submit a panel</span>
+          </a>
+        )}
         {VOLUNTEER_FORM_LINK && (
           <a
             class={cn(css.keybtn, css.primary)}
