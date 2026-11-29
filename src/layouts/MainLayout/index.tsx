@@ -13,8 +13,8 @@ import {
 
 import { Timer } from '@/components';
 
-import fullCrop1 from '@/assets/office/full-crop1.png';
-import full from '@/assets/office/full.png';
+import fullCrop1 from '@/assets/office/full-crop1.webp';
+import full from '@/assets/office/full.webp';
 
 import { MobileSheet } from './MobileSheet';
 import {

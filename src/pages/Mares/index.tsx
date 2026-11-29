@@ -2,9 +2,9 @@ import cn from 'classnames';
 
 import { Image } from '@/components';
 
-import comfy from '@/assets/office/Comfy.png';
-import nawni from '@/assets/office/Nawni.png';
-import smiley from '@/assets/office/Smiley.png';
+import comfy from '@/assets/office/Comfy.webp';
+import nawni from '@/assets/office/Nawni.webp';
+import smiley from '@/assets/office/Smiley.webp';
 
 import css from './styles.module.scss';
 

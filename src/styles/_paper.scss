@@ -13,7 +13,7 @@ $line-height: 32px;
 }
 
 @mixin sheet {
-  background: url('@/assets/page.png');
+  background: url('@/assets/page.webp');
   background-repeat: repeat-y;
   background-position: top;
   background-size: 100% auto;

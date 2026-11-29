@@ -5,7 +5,7 @@ import { Button, Image } from '@/components';
 
 import y2024 from '@/assets/archive/2024.webp';
 import y2025 from '@/assets/archive/2025.webp';
-import y2026 from '@/assets/archive/group.png';
+import y2026 from '@/assets/archive/group.webp';
 
 import css from './styles.module.scss';
 

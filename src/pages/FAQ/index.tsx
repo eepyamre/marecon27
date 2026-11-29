@@ -2,7 +2,7 @@ import { VOLUNTEER_FORM_LINK } from '@/constants';
 
 import { Image } from '@/components';
 
-import placeholder from '@/assets/paceholder.png';
+import placeholder from '@/assets/paceholder.webp';
 
 import css from './styles.module.scss';
 
