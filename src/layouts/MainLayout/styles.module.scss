@@ -32,7 +32,7 @@ $blue: #a5b7d8;
   z-index: 4;
   font-size: 20px;
   letter-spacing: 2px;
-  color: $ink;
+  color: #4a4136;
   pointer-events: none;
 }
 
@@ -44,6 +44,8 @@ $blue: #a5b7d8;
   transform: translate(-50%);
   font-size: 72px;
   text-align: center;
+  color: $wood;
+  white-space: nowrap;
 }
 
 .actions {
