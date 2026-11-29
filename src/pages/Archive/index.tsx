@@ -5,7 +5,7 @@ import { Button, Image } from '@/components';
 
 import y2024 from '@/assets/archive/2024.webp';
 import y2025 from '@/assets/archive/2025.webp';
-import y2026 from '@/assets/archive/2026.webp';
+import y2026 from '@/assets/archive/group.png';
 
 import css from './styles.module.scss';
 
@@ -15,8 +15,8 @@ const years = [
     title: '2026',
     img: y2026,
     url: ARCHIVE_URL,
-    button: 'Open the 2026 site',
-    text: 'lorem.',
+    button: 'unf guilta sexo',
+    text: 'A stinky bat tried to sabotage the con and got her ass befriended. Hooray!',
   },
   {
     year: 2025,
@@ -32,7 +32,7 @@ const years = [
     img: y2024,
     url: '//2024.marecon.live',
     button: 'The Birth of Marecon',
-    text: 'The year the world was formally introduced to The Comfy One, The Smiley One, and The Problem Child. They were supposed to be simple mascots. Instead, they took over. The con itself also being a huge success was just a bonus.',
+    text: 'The year the world was formally introduced to The Comfy One, The Smiley One, and ███████. They were supposed to be simple mascots. Instead, they took over. The con itself also being a huge success was just a bonus.',
   },
 ];
 
