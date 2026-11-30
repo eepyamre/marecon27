@@ -6,6 +6,16 @@
   line-height: paper.$line-height * 2;
 }
 
+.iloverthem {
+  height: 28px;
+  display: inline-block;
+  margin-bottom: -10px;
+}
+
+.n {
+  height: 2rem;
+}
+
 .text {
   @include paper.ruled;
   font-size: 1.2rem;
