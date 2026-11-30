@@ -47,6 +47,7 @@ export const Mares = () => {
             <img src={ilovethem} class={css.iloverthem} />{' '}
             <img src={ilovethem} class={css.iloverthem} />{' '}
             <img src={ilovethem} class={css.iloverthem} />
+            (she's also has a huge butt)
           </p>
           <Image src={smiley} class={css.img} />
         </div>
