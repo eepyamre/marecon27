@@ -1,16 +1,24 @@
-import { THREAD_LINK } from '@/constants';
+import {
+  MERCH_LINK,
+  PANELS_FORM_LINK,
+  THREAD_LINK,
+  VOLUNTEER_FORM_LINK,
+} from '@/constants';
 import type { ScriptId } from '@/vn';
 
 import calendar from '@/assets/office/calendar.webp';
 import desktopPictureMobile from '@/assets/office/desktop-picture-mobile.webp';
 import desktopPicture from '@/assets/office/desktop-picture.webp';
 import filingCabinet from '@/assets/office/filing-cabinet.webp';
+import merch from '@/assets/office/merch.webp';
+import panels from '@/assets/office/panels.webp';
 import paperwork from '@/assets/office/paperwork.webp';
 import pcLeftMobile from '@/assets/office/pcLeft-mobile.webp';
 import pcLeft from '@/assets/office/pcLeft.webp';
 import pcRightMobile from '@/assets/office/pcRight-mobile.webp';
 import pcRight from '@/assets/office/pcRight.webp';
 import pinboard from '@/assets/office/pinboard.webp';
+import staff from '@/assets/office/staff.webp';
 
 export interface Outline {
   img: string;
@@ -18,6 +26,7 @@ export interface Outline {
   url?: string;
   href?: string;
   vn?: ScriptId;
+  alwaysShow?: boolean;
 }
 
 export const outlines: Outline[] = [
@@ -30,6 +39,19 @@ export const outlines: Outline[] = [
   { img: filingCabinet, label: 'Archive', url: '/archive' },
   { img: pcLeft, label: 'Cytube', href: 'https://cytu.be/r/marecon' },
   { img: pcRight, label: 'Thread', href: THREAD_LINK },
+  { img: merch, label: 'Merch', href: MERCH_LINK, alwaysShow: true },
+  {
+    img: staff,
+    label: 'Volunteer',
+    href: VOLUNTEER_FORM_LINK,
+    alwaysShow: true,
+  },
+  {
+    img: panels,
+    label: 'Host a panel',
+    href: PANELS_FORM_LINK,
+    alwaysShow: true,
+  },
 ];
 
 export const outlinesMobile: Outline[] = [

@@ -1,8 +1,3 @@
-import {
-  ARCHIVE_URL,
-  PANELS_FORM_LINK,
-  VOLUNTEER_FORM_LINK,
-} from '@/constants';
 import cn from 'classnames';
 import { useEffect, useRef, useState } from 'preact/hooks';
 
@@ -188,26 +183,6 @@ export const MobileSheet = ({ outlines, onOpen, hidden }: Props) => {
 
           <div class={css.body} id="mobile-sheet-menu" inert={!expanded}>
             <nav class={css.menu}>
-              {PANELS_FORM_LINK && (
-                <a
-                  class={css.item}
-                  href={VOLUNTEER_FORM_LINK}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span class={css.keyTitle}>Panel application</span>
-                </a>
-              )}
-              {VOLUNTEER_FORM_LINK && (
-                <a
-                  class={css.item}
-                  href={VOLUNTEER_FORM_LINK}
-                  target="_blank"
-                  rel="noreferrer"
-                >
-                  <span class={css.keyTitle}>Volunteer</span>
-                </a>
-              )}
               {outlines.map((outline, i) => {
                 if (!outline.label) {
                   return null;

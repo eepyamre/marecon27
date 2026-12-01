@@ -1,7 +1,7 @@
 import type { RefObject } from 'preact';
 import { useEffect, useRef } from 'preact/hooks';
 
-const MOBILE = '(max-width: 760px)';
+const MOBILE = '(max-width: 820px)';
 
 const DISMISS_DISTANCE = 120;
 

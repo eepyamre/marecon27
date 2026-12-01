@@ -1,4 +1,4 @@
-import { PANELS_FORM_LINK, VOLUNTEER_FORM_LINK } from '@/constants';
+import { MERCH_LINK, PANELS_FORM_LINK, VOLUNTEER_FORM_LINK } from '@/constants';
 import { routes } from '@/index';
 import { ScriptId, VisualNovel, scripts } from '@/vn';
 import cn from 'classnames';
@@ -94,6 +94,8 @@ export const MainLayout = () => {
   const pageSheetRef = useRef<HTMLDivElement>(null);
 
   const [isMobile, setIsMobile] = useState(false);
+  const [showMenu, setShowMenu] = useState(false);
+  const [showMerch, setShowMerch] = useState(false);
 
   const [alphaMaps, setAlphaMaps] = useState<(AlphaMap | null)[]>([]);
   const [ready, setReady] = useState(false);
@@ -117,7 +119,13 @@ export const MainLayout = () => {
 
   useEffect(() => {
     const fn = () => {
-      setIsMobile(window.innerWidth <= 760);
+      setIsMobile(window.innerWidth <= 820);
+      setShowMenu(
+        window.innerWidth > 820 && window.innerWidth / window.innerHeight < 1.3,
+      );
+      setShowMerch(
+        window.innerWidth > 820 && window.innerWidth / window.innerHeight < 1,
+      );
     };
     fn();
     addEventListener('resize', fn);
@@ -253,6 +261,7 @@ export const MainLayout = () => {
                 alt=""
                 class={cn(css.layer, css.outline, {
                   [css.outlineVisible]: i === hoveredIdx,
+                  [css.alwaysShow]: item.alwaysShow,
                 })}
                 style={{
                   transformOrigin: map && `${map.cx}% ${map.cy}%`,
@@ -310,29 +319,36 @@ export const MainLayout = () => {
         Con starts in <Timer />
       </div>
 
-      <nav class={css.actions}>
-        {PANELS_FORM_LINK && (
+      {showMenu && (
+        <nav class={css.actions}>
+          {showMerch && (
+            <a
+              class={cn(css.keybtn, css.primary)}
+              href={MERCH_LINK}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span class={css.keyTitle}>Merch</span>
+            </a>
+          )}
           <a
             class={cn(css.keybtn, css.primary)}
             href={PANELS_FORM_LINK}
             target="_blank"
             rel="noreferrer"
           >
-            <span class={css.keyTitle}>Submit a panel</span>
+            <span class={css.keyTitle}>Host a panel</span>
           </a>
-        )}
-        {VOLUNTEER_FORM_LINK && (
           <a
             class={cn(css.keybtn, css.primary)}
             href={VOLUNTEER_FORM_LINK}
             target="_blank"
             rel="noreferrer"
           >
-            <span class={css.keyTitle}>VOLUNTEER</span>
-            <span class={css.keySub}>please?</span>
+            <span class={css.keyTitle}>Volunteer</span>
           </a>
-        )}
-      </nav>
+        </nav>
+      )}
       <MobileSheet
         outlines={_outlines.filter((n) => !n.vn && n.label !== 'Cytube')}
         onOpen={open}
