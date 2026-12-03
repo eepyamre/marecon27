@@ -1,6 +1,6 @@
 $line-height: 32px;
 
-@mixin ruled {
+@mixin ruled($line-height: 32px) {
   border-bottom: 0;
   line-height: $line-height;
   background: repeating-linear-gradient(

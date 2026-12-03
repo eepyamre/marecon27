@@ -3,7 +3,7 @@ import type { ComponentType } from 'preact';
 import { LocationProvider, hydrate, prerender as ssr } from 'preact-iso';
 
 import { MainLayout } from './layouts/MainLayout';
-import { Archive, FAQ, Mares, News, Schedule } from './pages';
+import { Archive, FAQ, Mares, News, Schedule, Vendors } from './pages';
 
 export interface RouteConfig {
   component: ComponentType;
@@ -16,6 +16,7 @@ export const routes: Record<string, RouteConfig> = {
   ['/schedule']: { component: Schedule },
   ['/archive']: { component: Archive },
   ['/mares']: { component: Mares },
+  ['/vendors']: { component: Vendors },
   ['/news']: { component: News, layout: 'board' },
 };
 

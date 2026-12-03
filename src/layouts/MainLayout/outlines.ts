@@ -2,6 +2,7 @@ import {
   MERCH_LINK,
   PANELS_FORM_LINK,
   THREAD_LINK,
+  VENDORS_FORM_LINK,
   VOLUNTEER_FORM_LINK,
 } from '@/constants';
 import type { ScriptId } from '@/vn';
@@ -19,6 +20,7 @@ import pcRightMobile from '@/assets/office/pcRight-mobile.webp';
 import pcRight from '@/assets/office/pcRight.webp';
 import pinboard from '@/assets/office/pinboard.webp';
 import staff from '@/assets/office/staff.webp';
+import vendorsApps from '@/assets/office/vendors.webp';
 
 export interface Outline {
   img: string;
@@ -39,11 +41,22 @@ export const outlines: Outline[] = [
   { img: filingCabinet, label: 'Archive', url: '/archive' },
   { img: pcLeft, label: 'Cytube', href: 'https://cytu.be/r/marecon' },
   { img: pcRight, label: 'Thread', href: THREAD_LINK },
-  { img: merch, label: 'Merch', href: MERCH_LINK, alwaysShow: true },
+  {
+    img: merch,
+    label: 'Merch And Vendors',
+    url: '/vendors',
+    alwaysShow: true,
+  },
   {
     img: staff,
     label: 'Volunteer',
     href: VOLUNTEER_FORM_LINK,
+    alwaysShow: true,
+  },
+  {
+    img: vendorsApps,
+    label: 'Become a Vendor',
+    href: VENDORS_FORM_LINK,
     alwaysShow: true,
   },
   {
