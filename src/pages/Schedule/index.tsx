@@ -1,5 +1,8 @@
+import { PANELS_FORM_LINK } from '@/constants';
 import cn from 'classnames';
 import { useEffect, useState } from 'preact/hooks';
+
+import { Button } from '@/components';
 
 import css from './styles.module.scss';
 import { CHANNELS, ScheduleEvent, useSchedule } from './useSchedule';
@@ -39,7 +42,12 @@ export const Schedule = () => {
     <div>
       <h1>Schedule</h1>
 
-      {failed && <p>The schedule isn't ready yet, check back later!</p>}
+      {failed && (
+        <div class={css.empty}>
+          <p>The schedule isn't ready yet, check back later!</p>
+          <Button href={PANELS_FORM_LINK}>Panel Applications</Button>
+        </div>
+      )}
       {!failed && !days && <p>Loading...</p>}
       {days && days.length === 0 && <p>Nothing scheduled yet, stay tuned!</p>}
 
