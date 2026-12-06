@@ -5,7 +5,6 @@ import {
   VENDORS_FORM_LINK,
   VOLUNTEER_FORM_LINK,
 } from '@/constants';
-import type { ScriptId } from '@/vn';
 
 import calendar from '@/assets/office/calendar.webp';
 import desktopPictureMobile from '@/assets/office/desktop-picture-mobile.webp';
@@ -27,7 +26,6 @@ export interface Outline {
   label?: string;
   url?: string;
   href?: string;
-  vn?: ScriptId;
   alwaysShow?: boolean;
 }
 

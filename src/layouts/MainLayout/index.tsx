@@ -1,6 +1,5 @@
 import { MERCH_LINK, PANELS_FORM_LINK, VOLUNTEER_FORM_LINK } from '@/constants';
 import { routes } from '@/index';
-import { ScriptId, VisualNovel, scripts } from '@/vn';
 import cn from 'classnames';
 import { useLocation } from 'preact-iso';
 import {
@@ -100,7 +99,6 @@ export const MainLayout = () => {
   const [alphaMaps, setAlphaMaps] = useState<(AlphaMap | null)[]>([]);
   const [ready, setReady] = useState(false);
   const [hoveredIdx, setHoveredIdx] = useState(-1);
-  const [activeVn, setActiveVn] = useState<ScriptId | null>(null);
 
   const { path, route } = useLocation();
   const onPage = path !== '/';
@@ -150,9 +148,7 @@ export const MainLayout = () => {
   const open = (outline: Outline) => {
     setHoveredIdx(-1);
 
-    if (outline.vn) {
-      setActiveVn(outline.vn);
-    } else if (outline.url) {
+    if (outline.url) {
       route(outline.url);
     } else if (outline.href) {
       window.open(outline.href, '_blank', 'noopener');
@@ -350,9 +346,9 @@ export const MainLayout = () => {
         </nav>
       )}
       <MobileSheet
-        outlines={_outlines.filter((n) => !n.vn && n.label !== 'Cytube')}
+        outlines={_outlines.filter((n) => n.label !== 'Cytube')}
         onOpen={open}
-        hidden={onPage || activeVn !== null}
+        hidden={onPage}
       />
 
       <a
@@ -381,13 +377,6 @@ export const MainLayout = () => {
           </main>
         </div>
       </div>
-
-      {activeVn && (
-        <VisualNovel
-          script={scripts[activeVn]}
-          onExit={() => setActiveVn(null)}
-        />
-      )}
     </div>
   );
 };
