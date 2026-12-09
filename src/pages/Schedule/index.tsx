@@ -45,7 +45,9 @@ export const Schedule = () => {
       {failed && (
         <div class={css.empty}>
           <p>The schedule isn't ready yet, check back later!</p>
-          <Button href={PANELS_FORM_LINK}>Panel Applications</Button>
+          <Button href={PANELS_FORM_LINK} target="_blank">
+            Panel Applications
+          </Button>
         </div>
       )}
       {!failed && !days && <p>Loading...</p>}

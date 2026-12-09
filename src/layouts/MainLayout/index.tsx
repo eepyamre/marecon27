@@ -1,4 +1,9 @@
-import { MERCH_LINK, PANELS_FORM_LINK, VOLUNTEER_FORM_LINK } from '@/constants';
+import {
+  MERCH_LINK,
+  PANELS_FORM_LINK,
+  VENDORS_FORM_LINK,
+  VOLUNTEER_FORM_LINK,
+} from '@/constants';
 import { routes } from '@/index';
 import cn from 'classnames';
 import { useLocation } from 'preact-iso';
@@ -327,14 +332,26 @@ export const MainLayout = () => {
               <span class={css.keyTitle}>Merch</span>
             </a>
           )}
-          <a
-            class={cn(css.keybtn, css.primary)}
-            href={PANELS_FORM_LINK}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <span class={css.keyTitle}>Host a panel</span>
-          </a>
+          {VENDORS_FORM_LINK && (
+            <a
+              class={cn(css.keybtn, css.primary)}
+              href={VENDORS_FORM_LINK}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span class={css.keyTitle}>Become a vendor</span>
+            </a>
+          )}
+          {PANELS_FORM_LINK && (
+            <a
+              class={cn(css.keybtn, css.primary)}
+              href={PANELS_FORM_LINK}
+              target="_blank"
+              rel="noreferrer"
+            >
+              <span class={css.keyTitle}>Host a panel</span>
+            </a>
+          )}
           <a
             class={cn(css.keybtn, css.primary)}
             href={VOLUNTEER_FORM_LINK}
