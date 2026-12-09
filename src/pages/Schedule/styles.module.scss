@@ -1,0 +1,150 @@
+$row-height: 36px;
+$line: #8da2c0;
+$primary: var(--text);
+
+.tabs {
+  display: flex;
+  gap: 12px;
+  margin: 24px 0;
+  justify-content: center;
+}
+
+.tab {
+  flex: 1;
+  max-width: 200px;
+  padding: 4px 12px;
+  font: inherit;
+  font-size: 1.2rem;
+  color: $primary;
+  background: none;
+  border: 2px solid $primary;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.06);
+  }
+}
+
+.activeTab {
+  color: #fff;
+  background: $primary;
+
+  &:hover {
+    background: $primary;
+  }
+}
+
+.scroll {
+  overflow-x: auto;
+  scrollbar-gutter: auto;
+  margin-bottom: 16px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 76px repeat(3, minmax(140px, 1fr));
+  grid-template-rows: auto;
+  grid-auto-rows: $row-height;
+  min-width: 600px;
+  border-top: 1px solid $line;
+  border-left: 1px solid $line;
+}
+
+.corner,
+.channel,
+.time {
+  border-right: 1px solid $line;
+  border-bottom: 1px solid $line;
+}
+
+.corner,
+.channel {
+  grid-row: 1;
+  padding: 6px 12px;
+  color: #fff;
+  background: $primary;
+}
+
+.corner {
+  grid-column: 1;
+}
+
+.channel {
+  text-align: center;
+  font-size: 1.1rem;
+}
+
+.time {
+  grid-column: 1;
+  display: flex;
+  align-items: center;
+  padding: 0 8px;
+  font-size: 0.8rem;
+  background: rgba(232, 98, 169, 0.15);
+}
+
+.event {
+  min-width: 0;
+  padding: 4px 8px;
+  overflow: hidden;
+  font: inherit;
+  font-size: 0.9rem;
+  line-height: 1.1;
+  text-align: left;
+  color: var(--text);
+  border: 0;
+  border-right: 1px solid $line;
+  border-bottom: 1px solid $line;
+  cursor: pointer;
+
+  &:hover,
+  &.selected {
+    filter: brightness(1.08);
+    outline: 2px solid var(--text);
+    outline-offset: -2px;
+  }
+}
+
+.track0 {
+  background: var(--titleColor);
+}
+
+.track1 {
+  background: var(--orange);
+}
+
+.track2 {
+  background: #fe74bd;
+}
+
+.details {
+  position: sticky;
+  bottom: 0;
+  max-height: 50vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 0 24px;
+  background: rgb(254, 255, 233);
+  border-top: 2px solid var(--text);
+  line-height: 1.4;
+  font-size: 1.2rem;
+
+  h3 {
+    font-size: 1.6rem;
+    color: $primary;
+  }
+}
+
+.when {
+  margin-bottom: 8px;
+  color: $primary;
+}
+
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+
+  gap: 16px;
+}

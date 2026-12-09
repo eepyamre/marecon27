@@ -1,0 +1,59 @@
+@use '../../styles/paper';
+
+.question {
+  margin-top: paper.$line-height;
+  font-size: 2rem;
+  line-height: paper.$line-height * 2;
+}
+
+.iloverthem {
+  height: 28px;
+  display: inline-block;
+  margin-bottom: -10px;
+}
+
+.n {
+  height: 2rem;
+}
+
+.text {
+  @include paper.ruled;
+  font-size: 1.2rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+
+  > div {
+    display: flex;
+    gap: 16px;
+    justify-content: stretch;
+    align-items: stretch;
+  }
+
+  &.opposite > div {
+    flex-direction: row-reverse;
+  }
+}
+
+.img {
+  min-width: 260px;
+  width: 50%;
+  transform: rotate(3deg);
+
+  &.opposite {
+    transform: rotate(-3deg);
+  }
+}
+
+@media screen and (max-width: 820px) {
+  .question {
+    text-align: center;
+  }
+
+  .card > div {
+    flex-direction: column-reverse !important;
+    align-items: center;
+  }
+}

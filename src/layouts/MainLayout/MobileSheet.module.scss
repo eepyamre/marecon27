@@ -1,0 +1,158 @@
+@use '../../styles/paper';
+
+$rule: red;
+$ink-dim: #96866e;
+
+.scrim {
+  position: fixed;
+  inset: 0;
+  z-index: 7;
+  background: rgba(20, 16, 12, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease-out;
+
+  &.scrimVisible {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+.sheet {
+  --peek: 100px;
+
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 8;
+  display: flex;
+  flex-direction: column;
+  max-height: 85vh;
+  max-height: 85dvh;
+  color: var(--text);
+  transform: translateY(calc(100% - var(--peek)));
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  &.expanded {
+    transform: translateY(0);
+  }
+
+  &.hidden {
+    transform: translateY(100%);
+  }
+
+  &.dragging {
+    transition: none;
+  }
+}
+
+.paper {
+  @include paper.sheet;
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.behind {
+  @include paper.sheets-behind;
+}
+
+.header {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  height: var(--peek);
+  padding: 20px 16px 0 42px;
+  touch-action: none;
+  cursor: grab;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--titleColor);
+    outline-offset: -4px;
+  }
+}
+
+.grip {
+  width: 44px;
+  height: 5px;
+  margin-bottom: 6px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.18);
+  position: absolute;
+  top: 10px;
+}
+
+.countdown {
+  font-size: clamp(22px, 8vw, 34px);
+  line-height: 1;
+  white-space: nowrap;
+  letter-spacing: 1px;
+}
+
+.body {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 8px 20px calc(24px + env(safe-area-inset-bottom)) 42px;
+}
+
+.menu {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid $rule;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  width: 100%;
+  padding: 0 4px;
+  font: inherit;
+  font-size: 30px;
+  line-height: 52px;
+  letter-spacing: 1px;
+  text-align: left;
+  color: var(--text);
+  background: none;
+  border: 0;
+  border-bottom: 1px solid $rule;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+
+  &::after {
+    content: '→';
+    color: var(--titleColor);
+    transition: transform 0.1s ease;
+  }
+
+  &:active {
+    color: var(--titleColor);
+
+    &::after {
+      transform: translateX(4px);
+    }
+  }
+}
+
+.actions {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 32px;
+}
+
+@media (min-width: 821px) {
+  .scrim,
+  .sheet {
+    display: none;
+  }
+}

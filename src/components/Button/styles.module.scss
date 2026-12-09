@@ -1,0 +1,23 @@
+.button {
+  align-self: center;
+  min-width: 200px;
+  padding: 4px 24px;
+  font-size: 1.4rem;
+  font-weight: 700;
+  text-align: center;
+  color: #fff;
+  background: var(--titleColor);
+  border: 1px dashed rgba(0, 0, 0, 0.3);
+  border-radius: 4px;
+  box-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s ease;
+
+  &:hover,
+  &:focus-visible {
+    transform: scale(1.05);
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}

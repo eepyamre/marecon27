@@ -1,0 +1,56 @@
+$wood: #8a7558;
+$amber: #c89658;
+$amber-text: #eeb96f;
+
+// Chunky keyboard-key button. Expects `.keyTitle` / `.keySub` children and
+// an optional `.primary` modifier.
+@mixin keycap {
+  display: flex;
+  flex-direction: column;
+  min-width: 240px;
+  padding: 10px 26px 12px;
+  text-align: center;
+  text-decoration: none;
+  color: #e3d7c1;
+  background: linear-gradient(180deg, #4a4136 0%, #39322a 100%);
+  border: 1px solid $wood;
+  box-shadow:
+    0 5px 0 rgba(0, 0, 0, 0.45),
+    inset 0 0 16px rgba(255, 235, 200, 0.08);
+  transition:
+    transform 0.06s ease,
+    box-shadow 0.06s ease;
+
+  .keyTitle {
+    font-size: 24px;
+    letter-spacing: 4px;
+  }
+
+  .keySub {
+    font-size: 16px;
+    letter-spacing: 1.5px;
+    color: #b09c7e;
+  }
+
+  &:hover,
+  &:active {
+    transform: translateY(3px);
+    border-color: #b39368;
+    box-shadow:
+      0 2px 0 rgba(0, 0, 0, 0.45),
+      inset 0 0 22px rgba(255, 235, 200, 0.14);
+  }
+
+  &.primary {
+    border-color: $amber;
+    color: $amber-text;
+
+    .keySub {
+      color: #c79a62;
+    }
+
+    &:hover {
+      border-color: #e0aa62;
+    }
+  }
+}

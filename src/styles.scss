@@ -1,11 +1,4 @@
-// @import url('https://fonts.googleapis.com/css2?family=Kalam:wght@300;400;700&display=swap');
-// @import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&display=swap');
-
-// @font-face {
-//   font-family: Magazine;
-//   src: url('./assets/Magazine.ttf');
-// }
-
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Devanagari:wght@100;200;300;400;500;600;700&display=swap');
 @layer {
   :root {
     --text: #333;
@@ -16,9 +9,8 @@
     --red: #ed1c24;
     --titleColor: #e06c75;
     --blue: #61afef;
-    --titleFont: 'Caveat', cursive;
-    --textFont: 'Kalam', cursive;
-    --magazine: 'Magazine', monospace;
+    --titleFont: 'IBM Plex Sans Devanagari', sans-serif;
+    --textFont: 'VT323', 'Courier New', monospace;
   }
 
   * {
@@ -27,19 +19,6 @@
     box-sizing: border-box;
     scroll-behavior: smooth;
     scrollbar-gutter: stable;
-  }
-
-  body {
-  }
-
-  main {
-    min-height: 100vh;
-    width: 100vw;
-    color: #333;
-    display: flex;
-    align-items: flex-end;
-    padding-top: 80px;
-    justify-content: center;
   }
 
   h1,
@@ -70,7 +49,10 @@
   }
 
   p {
-    font-size: 16px;
+    font-size: 18px;
+    line-height: 32px;
+    width: 100%;
+    border-bottom: 1px solid red;
   }
 }
 

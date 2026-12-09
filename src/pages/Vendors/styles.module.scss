@@ -1,0 +1,51 @@
+@use 'sass:math';
+@use '../../styles/paper';
+
+.card {
+  display: flex;
+  gap: 32px;
+  border: 1px solid var(--titleColor);
+  padding: 16px;
+  background: #fff;
+  align-items: stretch;
+  .img {
+    max-width: 200px;
+    width: 100%;
+    object-fit: contain;
+    height: auto;
+    // transform: rotate((math.random(51) - 25) * 1deg);
+  }
+
+  h3 {
+    font-size: 24px;
+  }
+
+  .textBlock {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    width: 100%;
+  }
+
+  .description {
+    @include paper.ruled(20px);
+    height: 100%;
+  }
+}
+
+.btn {
+  margin: 16px auto;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+@media screen and (max-width: 900px) {
+  h3 {
+    line-height: 1.4;
+  }
+}

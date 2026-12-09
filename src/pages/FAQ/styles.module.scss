@@ -1,0 +1,23 @@
+@use '../../styles/paper';
+
+.question {
+  margin-top: paper.$line-height;
+  font-size: 2rem;
+  line-height: paper.$line-height * 2;
+}
+
+.answer {
+  @include paper.ruled;
+  font-size: 1.2rem;
+
+  a {
+    text-decoration: underline;
+  }
+}
+
+.img {
+  float: right;
+  width: 260px;
+  margin: 0 24px 16px 24px;
+  transform: rotate(3deg);
+}
