@@ -30,12 +30,12 @@ Go office mares go!
 
 Please do the needful. Support brahmin own business jati hai
 `,
-    images: [
-      await import('@/assets/vendors/esg/1.jpg').then((n) => n.default),
-      await import('@/assets/vendors/esg/2.png').then((n) => n.default),
-      await import('@/assets/vendors/esg/3.jpg').then((n) => n.default),
-      await import('@/assets/vendors/esg/4.jpg').then((n) => n.default),
-    ],
+    images: Object.values(
+      import.meta.glob<string>('@/assets/vendors/esg/*', {
+        eager: true,
+        import: 'default',
+      }),
+    ),
     href: 'https://www.equestriasportings.com/',
   },
 ];
